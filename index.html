@@ -1,0 +1,620 @@
+        /* Corporate Brand Colors */
+        .brand-primary { color: #d4002a<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thematic Letter Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            min-height: 100vh;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 2px solid #e0e0e0;
+            position: relative;
+        }
+
+        .slide:last-child {
+            border-bottom: none;
+        }
+
+        /* IAG Brand Colors */
+        .iag-primary { color: #d4002a; }
+        .iag-secondary { color: #001f3f; }
+        .iag-accent { color: #0066cc; }
+        .iag-light { color: #f5f5f5; }
+
+        .bg-iag-primary { background-color: #d4002a; }
+        .bg-iag-secondary { background-color: #001f3f; }
+        .bg-iag-accent { background-color: #0066cc; }
+
+        /* Header Styles */
+        .slide-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #d4002a 0%, #0066cc 100%);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: #001f3f;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: #d4002a;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #001f3f;
+            margin-bottom: 1.5rem;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0066cc;
+            margin-bottom: 1rem;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #001f3f 0%, #003366 50%, #d4002a 100%);
+            color: white;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .company-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-top: 2rem;
+            letter-spacing: 2px;
+        }
+
+        /* Content Styles */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .feature-box {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border-left: 6px solid #d4002a;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left-color: #0066cc;
+        }
+
+        .process-step {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #0066cc;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #d4002a;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .benefits-list li {
+            background: #f8f9fa;
+            margin-bottom: 1rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+            transition: all 0.3s ease;
+        }
+
+        .benefits-list li:hover {
+            background: #e9ecef;
+            border-left-color: #d4002a;
+        }
+
+        .benefits-list li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            background: #0066cc;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tech-badge:hover {
+            background: #d4002a;
+            transform: scale(1.05);
+        }
+
+        .output-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .output-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .output-card:hover {
+            border-color: #0066cc;
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4002a, #0066cc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(212, 0, 42, 0.3);
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #d4002a;
+            transform: scale(1.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 40px 30px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .nav-dots { display: none; }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Navigation Dots -->
+        <div class="nav-dots">
+            <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(1)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(2)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(3)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(4)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(5)"></div>
+            <div class="nav-dot" onclick="scrollToSlide(6)"></div>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <section class="slide title-slide fade-in">
+            <h1>Thematic Letter Analysis</h1>
+            <p class="subtitle">Automated Customer Communication Insights</p>
+        </section>
+
+        <!-- Slide 2: Executive Summary -->
+        <section class="slide fade-in">
+            <div class="slide-header"></div>
+            <h2>Executive Summary</h2>
+            <div class="content-grid">
+                <div>
+                    <h3>What it does</h3>
+                    <p style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 2rem;">
+                        An intelligent analysis tool that automatically processes customer letters (PDFs) to identify recurring themes, patterns, and insights in customer communications.
+                    </p>
+                    <h3>Business Value</h3>
+                    <p style="font-size: 1.2rem; line-height: 1.6;">
+                        Transforms manual letter review into automated insights, enabling data-driven improvements to customer communication strategies and service delivery.
+                    </p>
+                </div>
+                <div>
+                    <div class="feature-box">
+                        <h4>Key Capabilities</h4>
+                        <ul style="list-style: none; margin-top: 1rem;">
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">•</span>
+                                Processes multiple PDF documents automatically
+                            </li>
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">•</span>
+                                Separates boilerplate from substantive content
+                            </li>
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">•</span>
+                                Identifies thematic patterns using AI clustering
+                            </li>
+                            <li style="margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative;">
+                                <span style="position: absolute; left: 0; color: #28a745; font-weight: bold;">•</span>
+                                Generates comprehensive taxonomy reports
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: How It Works -->
+        <section class="slide fade-in">
+            <div class="slide-header"></div>
+            <h2>How It Works</h2>
+            
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4 style="margin-top: 1rem;">Document Processing</h4>
+                <p>Reads PDF files and extracts text content, identifying letter bodies while removing headers, footers, and structured data fields.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4 style="margin-top: 1rem;">Content Separation</h4>
+                <p>Intelligently separates boilerplate content (standard templates, contact info) from substantive consultant communications.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4 style="margin-top: 1rem;">AI Analysis</h4>
+                <p>Uses machine learning embeddings and clustering algorithms to group similar content and identify thematic patterns.</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4 style="margin-top: 1rem;">Theme Generation</h4>
+                <p>Generates comprehensive theme summaries, representative quotes, and builds a structured taxonomy of communication patterns.</p>
+            </div>
+        </section>
+
+        <!-- Slide 4: Analysis Modes -->
+        <section class="slide fade-in">
+            <div class="slide-header"></div>
+            <h2>Analysis Modes</h2>
+            
+            <div class="content-grid">
+                <div class="feature-box">
+                    <h4 class="iag-primary">Remove Mode</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Focus:</strong> Consultant content only</p>
+                    <p>Strips all boilerplate and template content to analyze only the substantive, personalized communications from consultants.</p>
+                    <div style="margin-top: 1rem; padding: 1rem; background: #e8f4fd; border-radius: 6px; border-left: 4px solid #0066cc;">
+                        <strong>Best for:</strong> Understanding consultant communication patterns and quality
+                    </div>
+                </div>
+                
+                <div class="feature-box">
+                    <h4 class="iag-primary">Keep Mode</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Focus:</strong> Complete letters</p>
+                    <p>Analyzes entire letter content including both boilerplate and consultant communications for comprehensive insights.</p>
+                    <div style="margin-top: 1rem; padding: 1rem; background: #e8f4fd; border-radius: 6px; border-left: 4px solid #0066cc;">
+                        <strong>Best for:</strong> Overall communication assessment and customer experience analysis
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <div class="feature-box" style="background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%); border-left-color: #d4002a;">
+                    <h4 class="iag-primary">Tag Mode (Recommended)</h4>
+                    <p style="margin-bottom: 1rem;"><strong>Focus:</strong> Dual-track analysis</p>
+                    <p>Runs parallel analysis tracks - one for consultant content and one for boilerplate content - providing separate insights for each communication type.</p>
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(212, 0, 42, 0.1); border-radius: 6px; border-left: 4px solid #d4002a;">
+                        <strong>Best for:</strong> Comprehensive analysis with separate actionable insights for content strategy and template optimization
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Technical Implementation -->
+        <section class="slide fade-in">
+            <div class="slide-header"></div>
+            <h2>Technical Implementation</h2>
+            
+            <div class="content-grid">
+                <div>
+                    <h3>Technology Stack</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">scikit-learn</span>
+                        <span class="tech-badge">ChromaDB</span>
+                        <span class="tech-badge">Ollama AI</span>
+                        <span class="tech-badge">PyPDF</span>
+                        <span class="tech-badge">NumPy</span>
+                    </div>
+                    
+                    <h3 style="margin-top: 2rem;">Key Algorithms</h3>
+                    <ul class="benefits-list" style="margin-top: 1rem;">
+                        <li>Vector embeddings for semantic similarity</li>
+                        <li>K-means clustering with silhouette optimization</li>
+                        <li>Near-duplicate detection and deduplication</li>
+                        <li>Automatic cluster number selection</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Configuration Options</h3>
+                    <div class="feature-box">
+                        <h4>Customizable Parameters</h4>
+                        <ul style="list-style: none; margin-top: 1rem;">
+                            <li style="margin-bottom: 0.8rem;">📁 Input directory path</li>
+                            <li style="margin-bottom: 0.8rem;">🔧 Analysis mode selection</li>
+                            <li style="margin-bottom: 0.8rem;">📊 Clustering parameters</li>
+                            <li style="margin-bottom: 0.8rem;">🎯 Similarity thresholds</li>
+                            <li style="margin-bottom: 0.8rem;">📝 Output formatting options</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Outputs & Reports -->
+        <section class="slide fade-in">
+            <div class="slide-header"></div>
+            <h2>Outputs & Reports</h2>
+            
+            <div class="output-grid">
+                <div class="output-card">
+                    <div class="card-icon">📊</div>
+                    <h4>Theme Statistics</h4>
+                    <p>Quantitative breakdown of theme prevalence, coverage percentages, and cluster distributions.</p>
+                </div>
+                
+                <div class="output-card">
+                    <div class="card-icon">📋</div>
+                    <h4>Cluster Summaries</h4>
+                    <p>Detailed theme descriptions, representative quotes, and subtopic breakdowns for each identified pattern.</p>
+                </div>
+                
+                <div class="output-card">
+                    <div class="card-icon">🗂️</div>
+                    <h4>Taxonomy Report</h4>
+                    <p>Structured classification system with theme definitions, prevalence estimates, and key indicators.</p>
+                </div>
+                
+                <div class="output-card">
+                    <div class="card-icon">📄</div>
+                    <h4>Processing Logs</h4>
+                    <p>Detailed processing reports, file status tracking, and debugging information for quality assurance.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 12px; border-left: 6px solid #0066cc;">
+                <h4>Output Formats</h4>
+                <p style="margin-bottom: 1rem;">All reports generated in JSON format for easy integration with business intelligence tools and dashboards.</p>
+                <div style="font-family: monospace; background: #e9ecef; padding: 1rem; border-radius: 6px; color: #495057;">
+                    analysis_output/<br>
+                    ├── core_cluster_summaries.json<br>
+                    ├── core_theme_stats.json<br>
+                    ├── boiler_cluster_summaries.json<br>
+                    ├── taxonomy.json<br>
+                    └── processed_files.txt
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Business Benefits -->
+        <section class="slide fade-in">
+            <div class="slide-header"></div>
+            <h2>Business Benefits</h2>
+            
+            <div class="content-grid">
+                <div>
+                    <h3>Operational Efficiency</h3>
+                    <ul class="benefits-list">
+                        <li>Reduces manual review time from hours to minutes</li>
+                        <li>Automates pattern recognition across large document sets</li>
+                        <li>Enables consistent analysis methodology</li>
+                        <li>Scales effortlessly with document volume</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Strategic Insights</h3>
+                    <ul class="benefits-list">
+                        <li>Identifies emerging communication trends</li>
+                        <li>Highlights areas for template optimization</li>
+                        <li>Reveals consultant training opportunities</li>
+                        <li>Supports evidence-based communication strategy</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h3>Customer Experience Impact</h3>
+                <div class="content-grid">
+                    <div class="feature-box" style="background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);">
+                        <h4 class="brand-accent">Quality Assurance</h4>
+                        <p>Identify inconsistencies in communication quality and ensure consistent customer experience across all touchpoints.</p>
+                    </div>
+                    
+                    <div class="feature-box" style="background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);">
+                        <h4 class="brand-primary">Content Optimisation</h4>
+                        <p>Data-driven insights to improve template effectiveness and consultant communication guidelines.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function scrollToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            
+            // Update active dot
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+            
+            // Scroll to slide
+            slides[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.nav-dot');
+            const scrollPosition = window.scrollY;
+            
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideHeight = slide.offsetHeight;
+                
+                if (scrollPosition >= slideTop - slideHeight/2 && 
+                    scrollPosition < slideTop + slideHeight - slideHeight/2) {
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    if (dots[index]) dots[index].classList.add('active');
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide').forEach(slide => {
+            observer.observe(slide);
+        });
+    </script>
+</body>
+</html>
